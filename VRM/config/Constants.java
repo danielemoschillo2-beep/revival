@@ -1,0 +1,78 @@
+package VRM.config;
+
+public final class Constants {
+
+    // Struttura complessiva della partita
+    public static final int NUM_FLOORS = 3;
+
+    // Tile e risoluzione logica
+    public static final int ORIGINAL_TILE_SIZE = 16;
+    public static final int TILE_SCALE = 3;
+    public static final int TILE_SIZE = ORIGINAL_TILE_SIZE * TILE_SCALE;
+    public static final int MAX_SCREEN_COL = 17;
+    public static final int MAX_SCREEN_ROW = 11;
+    public static final int ORIGINAL_WIDTH = MAX_SCREEN_COL * TILE_SIZE;
+    public static final int ORIGINAL_HEIGHT = MAX_SCREEN_ROW * TILE_SIZE;
+
+    // Intervallo temporale del ciclo di gioco
+    public static final long NANOSECONDS_PER_SECOND = 1_000_000_000L;
+
+    // Geometria della stanza
+    public static final int ROOM_COLUMNS = MAX_SCREEN_COL;
+    public static final int ROOM_ROWS = MAX_SCREEN_ROW;
+    public static final int ROOM_WALL_THICKNESS = 2;
+    public static final int ROOM_DOOR_SIZE = 1;
+    public static final int ROOM_WIDTH = ROOM_COLUMNS - ROOM_WALL_THICKNESS * 2;
+    public static final int ROOM_HEIGHT = ROOM_ROWS - ROOM_WALL_THICKNESS * 2;
+    public static final int ROOM_ENTRY_INSET = 4;
+
+    // Dimensioni della minimappa provvisoria
+    public static final int MINIMAP_ROOM_WIDTH = 18;
+    public static final int MINIMAP_ROOM_HEIGHT = 12;
+    public static final int MINIMAP_ROOM_GAP = 4;
+    public static final int MINIMAP_MARGIN = 16;
+
+    // Risorse grafiche delle stanze
+    public static final int NUM_WALL_TYPES = 4;
+    public static final int NUM_GROUND_TEXTURES = 6;
+    public static final int FIRST_GROUND_TEXTURE = 11;
+    public static final String SHOOTER_PROJECTILE_TEXTURE =
+            "/VRM/res/projectile/enemy_shooter_projectile.png";
+    public static final String FLOOR1_BOSS_MASK_TEXTURE =
+            "/VRM/res/monster/boss_floor1_mask.png";
+    public static final String FLOOR1_BOSS_PROJECTILE_TEXTURE =
+            "/VRM/res/projectile/boss_floor1_projectile.png";
+    public static final String RUNNER_TEXTURE_PATH =
+            "/VRM/res/monster/runner/";
+    public static int getWallTypesForFloor(int floorNumber) {
+        return switch (floorNumber) {
+            case 1 -> 3;
+            case 2 -> 3;
+            case 3 -> 3;
+            default -> throw new IllegalArgumentException("Numero del piano non valido");
+        };
+    }
+
+    public static int getFirstGroundTextureForFloor(int floorNumber) {
+        if (floorNumber < 1 || floorNumber > NUM_FLOORS) {
+            throw new IllegalArgumentException("Numero del piano non valido");
+        }
+        return floorNumber * 10 + 1;
+    }
+
+    // Collisione del giocatore
+    public static final int PLAYER_COLLISION_X = 5;
+    public static final int PLAYER_COLLISION_Y = 12;
+    public static final int PLAYER_COLLISION_WIDTH = 32;
+    public static final int PLAYER_COLLISION_HEIGHT = 32;
+    public static final int PLAYER_ATTACK_AREA_SIZE = 36;
+
+    // Inventario
+    public static final int INVENTORY_COLUMNS = 4;
+    public static final int INVENTORY_ROWS = 3;
+    public static final int INVENTORY_CAPACITY = INVENTORY_COLUMNS * INVENTORY_ROWS;
+
+    private Constants() {
+        throw new UnsupportedOperationException("Constants non può essere istanziata");
+    }
+}

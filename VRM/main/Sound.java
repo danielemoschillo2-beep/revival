@@ -1,0 +1,65 @@
+package VRM.main;
+
+import java.net.URL;
+
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+
+public class Sound {
+
+    Clip clip;
+
+    URL soundURL[] = new URL[30];
+
+    public Sound() {
+
+        soundURL[0] = getClass().getResource("/VRM/res/sound/Dungeon.wav");
+        soundURL[1] = getClass().getResource("/VRM/res/sound/coin.wav");
+        soundURL[2] = getClass().getResource("/VRM/res/sound/powerup.wav");
+        soundURL[3] = getClass().getResource("/VRM/res/sound/unlock.wav");
+        soundURL[4] = getClass().getResource("/VRM/res/sound/fanfare.wav");
+        soundURL[5] = getClass().getResource("/VRM/res/sound/hitmonster.wav");
+        soundURL[6] = getClass().getResource("/VRM/res/sound/receivedamage.wav");
+        soundURL[7] = getClass().getResource("/VRM/res/sound/blocked.wav");
+        soundURL[8] = getClass().getResource("/VRM/res/sound/levelup.wav");
+        soundURL[9] = getClass().getResource("/VRM/res/sound/cursor.wav");
+
+    }
+
+    public void setFile(int i) {
+
+        clip = null;
+        if (i < 0 || i >= soundURL.length || soundURL[i] == null) {
+            return;
+        }
+        try {
+            AudioInputStream ais = AudioSystem.getAudioInputStream(soundURL[i]);
+            clip = AudioSystem.getClip();
+            clip.open(ais);
+
+        } catch (Exception e) {
+            System.err.println("Audio non disponibile: " + e.getMessage());
+        }
+
+    }
+
+    public void play() {
+        if (clip != null) {
+            clip.start();
+        }
+    }
+
+    public void loop() {
+        if (clip != null) {
+            clip.loop(Clip.LOOP_CONTINUOUSLY);
+        }
+    }
+
+    public void stop() {
+        if (clip != null) {
+            clip.stop();
+        }
+    }
+
+}
